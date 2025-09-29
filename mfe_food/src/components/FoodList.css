@@ -1,137 +1,132 @@
-.food-list {
-  padding: 20px;
+.food-list-container {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+  background: #fdfdfd;
 }
 
-.section-title {
+.menu-title {
   text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
   color: #2c3e50;
-  margin-bottom: 30px;
-  font-size: 2.2rem;
+  margin-bottom: 50px;
 }
 
-.food-grid {
+.food-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
 }
 
 .food-card {
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  border: 1px solid #e9ecef;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
 .food-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
 }
 
-.food-image {
-  font-size: 3.5rem;
+.food-img {
+  height: 180px;
+  background: #f0f0f0;
+  font-size: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+}
+
+.food-details {
+  padding: 20px;
   text-align: center;
-  margin-bottom: 15px;
-}
-
-.food-info {
-  flex: 1;
-  margin-bottom: 15px;
 }
 
 .food-name {
-  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
   color: #2c3e50;
-  font-size: 1.3rem;
-  font-weight: 600;
 }
 
-.food-description {
-  margin: 0 0 12px 0;
+.food-desc {
+  font-size: 0.95rem;
   color: #6c757d;
-  font-size: 0.9rem;
+  margin-bottom: 15px;
   line-height: 1.4;
 }
 
 .food-price {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #ff6b6b;
-  margin: 8px 0;
 }
 
 .food-actions {
-  margin-top: auto;
+  padding: 15px 20px 25px 20px;
+  text-align: center;
 }
 
-.add-to-cart-btn {
-  width: 100%;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+.add-btn {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
   color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
+  padding: 12px 25px;
+  border-radius: 50px;
   font-size: 1rem;
   font-weight: 600;
+  border: none;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.add-to-cart-btn:hover {
+.add-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.35);
 }
 
-.quantity-controls {
+.quantity-controller {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 15px;
-  background: #f8f9fa;
-  padding: 10px;
-  border-radius: 10px;
 }
 
-.qty-btn {
+.quantity-controller button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
   background: #ff6b6b;
   color: white;
-  border: none;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  cursor: pointer;
   font-size: 1.2rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.qty-btn:hover {
+.quantity-controller button:hover {
   background: #ff5252;
   transform: scale(1.1);
 }
 
-.quantity {
+.quantity-controller span {
   font-size: 1.2rem;
   font-weight: 600;
-  min-width: 40px;
+  min-width: 30px;
   text-align: center;
   color: #2c3e50;
 }
 
 @media (max-width: 768px) {
-  .food-grid {
+  .food-card-grid {
     grid-template-columns: 1fr;
-  }
-  
-  .food-card {
-    padding: 15px;
   }
 }

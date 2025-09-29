@@ -23,57 +23,38 @@ export default function FoodList() {
   const handleQuantityChange = (item, change) => {
     const currentQuantity = getItemQuantity(item.id);
     const newQuantity = currentQuantity + change;
-    
-    if (newQuantity <= 0) {
-      dispatch(updateQuantity({
-        category: 'food',
-        id: item.id,
-        quantity: 0
-      }));
-    } else {
-      dispatch(updateQuantity({
-        category: 'food',
-        id: item.id,
-        quantity: newQuantity
-      }));
-    }
+
+    dispatch(updateQuantity({
+      category: 'food',
+      id: item.id,
+      quantity: newQuantity < 0 ? 0 : newQuantity
+    }));
   };
 
   return (
-    <div className="food-list">
-      <h2 className="section-title">🍕 Delicious Food Menu</h2>
-      <div className="food-grid">
+    <div className="food-list-container">
+      <h2 className="menu-title">🍴 Our Exclusive Menu</h2>
+      <div className="food-card-grid">
         {items.map(food => {
           const quantity = getItemQuantity(food.id);
-          
+
           return (
             <div key={food.id} className="food-card">
-              <div className="food-image">{food.image}</div>
-              
-              <div className="food-info">
+              <div className="food-img">{food.image}</div>
+              <div className="food-details">
                 <h3 className="food-name">{food.name}</h3>
-                <p className="food-description">{food.description}</p>
-                <div className="food-price">${food.price}</div>
+                <p className="food-desc">{food.description}</p>
+                <div className="food-price">${food.price.toFixed(2)}</div>
               </div>
-
               <div className="food-actions">
                 {quantity > 0 ? (
-                  <div className="quantity-controls">
-                    <button 
-                      className="qty-btn minus"
-                      onClick={() => handleQuantityChange(food, -1)}
-                    >-</button>
-                    <span className="quantity">{quantity}</span>
-                    <button 
-                      className="qty-btn plus"
-                      onClick={() => handleQuantityChange(food, 1)}
-                    >+</button>
+                  <div className="quantity-controller">
+                    <button onClick={() => handleQuantityChange(food, -1)}>-</button>
+                    <span>{quantity}</span>
+                    <button onClick={() => handleQuantityChange(food, 1)}>+</button>
                   </div>
                 ) : (
-                  <button 
-                    className="add-to-cart-btn"
-                    onClick={() => handleAddToCart(food)}
-                  >
+                  <button className="add-btn" onClick={() => handleAddToCart(food)}>
                     Add to Cart
                   </button>
                 )}

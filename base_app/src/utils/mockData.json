@@ -1,7 +1,7 @@
 {
   "food": [
     { "id": 1, "name": "Pizza Margherita", "price": 12.99, "image": "🍕", "description": "Classic Italian pizza" },
-    { "id": 2, "name": "Burger Deluxe", "price": 8.99, "image": "🍔", "description": "Juicy beef burger" },
+    { "id": 2, "name": "Burger Deluxe", "price": 8.99, "image": "🍔", "description": "Juicy chicken burger" },
     { "id": 3, "name": "Sushi Platter", "price": 18.99, "image": "🍣", "description": "Fresh sushi selection" },
     { "id": 4, "name": "Caesar Salad", "price": 7.99, "image": "🥗", "description": "Fresh garden salad" }
   ],

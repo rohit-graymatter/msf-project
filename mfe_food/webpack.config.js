@@ -11,14 +11,14 @@ module.exports = {
   module: { rules: [{ test: /\.jsx?$/, loader: 'babel-loader', exclude: /node_modules/ }, {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
-      }] },
+      }]},
   plugins: [
     new ModuleFederationPlugin({
      name: 'mfe_food',
       filename: 'remoteEntry.js',
       exposes: { './FoodApp': './src/App.jsx', './FoodSummary': './src/components/FoodSummary.jsx' },
       remotes: {
-    base_app: 'base_app@https://microservi.netlify.app/remoteEntry.js'   
+    base_app: 'base_app@https://microservi.netlify.app/remoteEntry.js'
   },
       shared: { react: { singleton:true, requiredVersion:false }, 'react-dom': { singleton:true, requiredVersion:false }, 'react-redux': { singleton:true, requiredVersion:false }, '@reduxjs/toolkit': { singleton:true, requiredVersion:false } }
     }),
